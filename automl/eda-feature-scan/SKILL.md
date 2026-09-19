@@ -1,6 +1,10 @@
 ---
 name: eda-feature-scan
 description: Perform exploratory data analysis (EDA) on tabular CSV or Parquet datasets using Polars. Scans numerical, categorical, and cross-categorical feature distributions, then generates encoding maps, fill-na strategies, and standardization parameters for model training. Use when the user needs to analyze feature distributions, generate EDA reports, or prepare feature engineering configs for ML pipelines.
+license: MIT
+metadata:
+  version: "1.0"
+  owner: Scc_hy
 ---
 
 # EDA Feature Scan

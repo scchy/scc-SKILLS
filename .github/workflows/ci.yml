@@ -1,10 +1,18 @@
 name: CI
 
+# 参考 google/skills 的入库自动检查:
+#   lint(frontmatter/行数/目录布局/命名/评估用例)+ 脚本语法 + 链接检查(消灭 404/幻觉链接)
+# 每周一 03:00 (UTC) 定时全库复检——文档会腐化,链接先烂。
+# 评估(四象限 A/B 实测)为人工/agent 流程,见 docs/evaluation.md,不在静态 CI 内;
+# AI 辅助静态审查由 eval.yml 承担。
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: "0 3 * * 1"
 
 jobs:
   validate-skills:
@@ -23,4 +31,16 @@ jobs:
         run: python scripts/validate_skills.py
 
       - name: Compile all skill scripts
-        run: python -m compileall -q automl/ study/ code-cleanup/
+        run: python -m compileall -q automl/ study/ code-cleanup/ research/ scripts/
+
+  link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check external links (404 / hallucinated URLs)
+        run: python scripts/validate_skills.py --check-links

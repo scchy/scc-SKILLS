@@ -1,6 +1,10 @@
 ---
 name: cleanup-sprint
 description: Deep whole-repo cleanup sprint — dead code, lint/format warnings, orphaned files, stale TODOs, security hazards, unused dependencies, and import organization. Use when the user asks for codebase cleanup, decluttering, technical debt cleanup, spring cleaning, or code hygiene.
+license: MIT
+metadata:
+  version: "1.0"
+  owner: Scc_hy
 ---
 
 # 整体仓库清理冲刺

@@ -1,6 +1,10 @@
 ---
 name: remove-deadcode
 description: Safely remove dead code (unused symbols, orphaned files, dead exports) via scan → LSP reference verification → batched parallel deletion with atomic commits. Use when the user asks to remove dead code, unused functions/exports/files, or delete unreachable code.
+license: MIT
+metadata:
+  version: "1.0"
+  owner: Scc_hy
 ---
 
 # 死代码清理(orchestrator 模式)

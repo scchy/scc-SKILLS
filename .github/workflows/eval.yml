@@ -1,0 +1,72 @@
+name: Skill Evals
+
+# AI 辅助静态审查(Google Agent Skills 入库检查的第三道):
+#   GLM 按 rubric 给每个 skill 打分,低于门槛则 job 失败(卡质量)。
+# 增量纪律:skill 内容自上次审查后未变更则自动跳过(省 API 费用),
+#   手动触发时可勾选 force 强制全量审查。
+# 结果去向:追加到各 skill 的 evals/RESULTS.md 并自动 commit 回 main
+#   ([skip ci] 避免触发其他 workflow),同时上传 Artifact 备份。
+# 四象限 A/B 实测需带工具的 agent 环境,不在 CI 内,见 docs/evaluation.md。
+# 触发:手动(workflow_dispatch)+ 每周一 11:00 (UTC+8),不挂 push——控制 API 费用。
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "只审查指定 skill(相对路径或末段目录名,留空=全部)"
+        required: false
+        default: ""
+      force:
+        description: "强制审查(忽略“未变更即跳过”)"
+        type: boolean
+        required: false
+        default: false
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: write   # 审查结果自动 commit 回仓库
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 完整历史:增量跳过需要 git log 判断 skill 最后变更时间
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run AI-assisted skill review
+        env:
+          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+          # base URL 非敏感值:Variable 优先(改端点/计费池不用动 Secret),Secret 兜底,最后默认
+          # paas/v4 = OpenAI 协议·按量余额;api/anthropic = Anthropic 协议·Coding Plan 套餐额度
+          GLM_BASE_URL: ${{ vars.GLM_BASE_URL || secrets.GLM_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4' }}
+          GLM_MODEL: ${{ vars.GLM_MODEL }}
+        run: |
+          ARGS=""
+          [ -n "${{ inputs.only }}" ] && ARGS="$ARGS --only ${{ inputs.only }}"
+          [ "${{ inputs.force }}" = "true" ] && ARGS="$ARGS --force"
+          python3 scripts/run_evals.py $ARGS
+      - name: Commit results back
+        if: always()   # 审查 FAIL 也提交结果(结果与门槛判定是两件事)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*/evals/RESULTS.md'
+          if git diff --cached --quiet; then
+            echo "无结果变更(全部跳过或审查未产出结果)"
+          else
+            git commit -m "chore(eval): 更新 AI 辅助审查结果 [skip ci]"
+            git push
+          fi
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: |
+            **/evals/RESULTS.md
+          if-no-files-found: ignore

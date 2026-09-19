@@ -1,6 +1,10 @@
 ---
 name: code-simplification
 description: Simplify code for clarity while preserving exact behavior — fix redundant abstractions, dead/commented-out code, misleading names, deep nesting, over-engineering (especially AI-generated bloat). Use when the user asks to simplify, clean up, de-over-engineer, or refactor code for readability without changing behavior.
+license: MIT
+metadata:
+  version: "1.0"
+  owner: Scc_hy
 ---
 
 # 代码简化(去过度设计)

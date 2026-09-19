@@ -4,6 +4,10 @@ description: >-
   Provides a robust Python script for automated feature generation.
   Handles missing value imputation and numeric aggregations. Use for quick,
   low-risk baseline feature preparation on tabular data.
+license: MIT
+metadata:
+  version: "1.0"
+  owner: Scc_hy
 ---
 
 # Feature Engineer Skill

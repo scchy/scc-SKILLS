@@ -6,6 +6,10 @@ description: >-
   Auto-derives task ID from dataset fingerprint if not provided by environment.
   Provides structured review submission and history retrieval
   to prevent duplicate experiments and track metric evolution.
+license: MIT
+metadata:
+  version: "1.0"
+  owner: Scc_hy
 ---
 
 # Review Experiment Skill
