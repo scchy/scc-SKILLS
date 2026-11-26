@@ -22,11 +22,12 @@ import re
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAME_RE = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
-ALLOWED_ENTRIES = {'SKILL.md', 'references', 'scripts', 'assets', 'evals'}
+ALLOWED_ENTRIES = {'SKILL.md', 'CHANGELOG.md', 'references', 'scripts', 'assets', 'evals'}
 # 遍历时跳过:隐藏目录、构建产物、比赛存档(gitignore,CI 上不存在,不入库即不校验)
 SKIP_DIRS = {'.git', '__pycache__', '.venv', 'node_modules', 'competition'}
 # URL 提取:遇到空白、尖括号(占位符)、引号、反引号、括号、CJK 字符/标点即止
@@ -129,10 +130,10 @@ def check_skill(skill_dir):
     if compat and len(compat) > 500:
         report('ERROR', name, 'E05', 'compatibility %d 字符 > 500' % len(compat))
 
-    # W04 ownership(metadata.owner,嵌套键按原文缩进判定)
+    # E11 ownership(metadata.owner,嵌套键按原文缩进判定)
     fm_block = text.split('---')[1] if text.count('---') >= 2 else ''
     if not re.search(r'^\s+owner:\s*\S+', fm_block, re.M):
-        report('WARN', name, 'W04', 'metadata.owner 缺失(skills are products,需要长期责任人)')
+        report('ERROR', name, 'E11', 'metadata.owner 缺失(skills are products,需要长期责任人)')
 
     # E08 目录布局:嵌套 SKILL.md / 未知条目
     for p in sorted(skill_dir.rglob('SKILL.md')):
@@ -210,10 +211,16 @@ def get_self_slug():
     return m.group(1) if m else None
 
 
+def is_google_url(url):
+    """按主机名识别仓库约定免做可达性检查的 Google 链接。"""
+    hostname = urllib.parse.urlsplit(url).hostname or ''
+    return hostname == 'google.com' or hostname.endswith('.google.com')
+
+
 def check_links():
     """外链可达性:HEAD 请求;401/403/405/429 视为可达(鉴权墙/限流≠烂链);
-    占位符 URL 与指向本仓库自身的链接跳过(私有仓库自身页面匿名访问必 404,
-    可见性等于仓库本身,检查无意义)。"""
+    占位符、本仓库自身链接与 Google 主域/子域跳过。豁免不代表内容正确,
+    引用语义仍需人工确认;本仓库自身匿名访问必 404 时检查无意义。"""
     self_slug = get_self_slug()
     urls = set()
     for md in walk_repo_md():
@@ -226,6 +233,8 @@ def check_links():
                 continue  # 占位符截断出的前缀,如 .../img/<b64> 提取出的前缀
             if self_slug and self_slug in u:
                 continue  # 指向本仓库自身(README 绝对链接/badge),随仓库可见
+            if is_google_url(u):
+                continue  # 仓库约定:Google 主域/子域免做可达性检查
             urls.add(u)
     print('--check-links: %d 个外部 URL 待检' % len(urls))
     for i, url in enumerate(sorted(urls), 1):
