@@ -1,8 +1,13 @@
 # scc-SKILLS
 
 [![CI](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml)
+[![Skill Evals](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](#本地命令)
 
 > 可发现、可复用、可验证的个人 Agent Skill 集:覆盖 AutoML、PyTorch 训练提速、学习材料处理、代码清理/重构与周期调研。
+
+**中文** | [English](README_EN.md)
 
 本仓同时保存 skill 及其评估用例,并通过确定性 CI、AI 辅助静态审查和 A/B 实测框架维护质量。当前通过**目录复制或软链**安装,不依赖插件市场或额外服务;`competition/` 仅为本地比赛存档,不入库。
 
@@ -10,6 +15,17 @@
 
 - **想使用 skill**:直接看[快速使用](#快速使用)和 [Skills 索引](#skills-索引)。
 - **想新增或修改 skill**:先读 [AGENTS.md](AGENTS.md)、[编写规范](docs/CONVENTIONS.md)和[评估框架](docs/evaluation.md),再看[开发与治理](#开发与治理)。
+
+## 目录
+
+- [快速使用](#快速使用)
+- [Skills 索引](#skills-索引)
+- [项目级 AGENTS.md 模板](#项目级-agentsmd-模板)
+- [Skill 形态与目录](#skill-形态与目录)
+- [开发与治理](#开发与治理)
+- [本地比赛存档](#本地比赛存档)
+- [社区](#社区)
+- [来源与许可](#来源与许可)
 
 ## 快速使用
 
@@ -73,6 +89,17 @@ cp -R code-cleanup/code-simplification ~/.agents/skills/
 |---|---|---|
 | [domain-research-weekly](research/domain-research-weekly/) | 按领域档案多源检索、去重增量、生成图文周报,可选飞书发布与通知 | 领域周报、每周调研、追踪最新进展、管理调研源 |
 
+## 项目级 AGENTS.md 模板
+
+`agents-md-templates/` 保存可整体复制到其他项目的常驻规范模板(不是 skill):
+
+| 模板 | 内容 | 适用项目 |
+|---|---|---|
+| [BASE_AGENTS.md](agents-md-templates/BASE_AGENTS.md) | 项目宪法:工程核心准则、反缝合怪纪律、目录卫生、Commit 规范、任务路由表 | 任意编码项目的根 `AGENTS.md` |
+| [ANA_AGENTS.md](agents-md-templates/ANA_AGENTS.md) | 数据与业务分析规范:ANA Struct 五章报告结构、数据门禁、执行工作流 | 数据分析/实验归因项目 |
+
+用法:复制目标文件到项目根目录并重命名为 `AGENTS.md`,按项目实际情况删改任务路由表与目录约定。
+
 ## Skill 形态与目录
 
 每个 `<类型>/<skill-name>/` 都是一个独立 skill:
@@ -120,6 +147,12 @@ AI 审查配置:`GLM_API_KEY` 必填;`GLM_BASE_URL`、`GLM_MODEL` 可通过环�
 ## 本地比赛存档
 
 `competition/` 已被 `.gitignore` 排除,保存比赛 prompt、agent 配置、实验记录和报告;结构与链接检查跳过,**不得提交入库**。本地入口为 `competition/COMPETITION.md`。
+
+## 社区
+
+- 贡献流程与检查单见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 参与讨论与协作请遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+- 安全相关问题请按 [SECURITY.md](SECURITY.md) 报告,不要公开披露。
 
 ## 来源与许可
 

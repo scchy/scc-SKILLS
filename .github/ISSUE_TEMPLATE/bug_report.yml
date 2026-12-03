@@ -1,0 +1,46 @@
+name: Bug 报告
+description: 报告 skill 触发错误、指令缺陷、脚本或链接失效
+title: "🐛 [<skill>]: <一句话概述>"
+labels: ["bug"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: 涉及的 Skill
+      description: 目录名,如 fast-dl-training;若是仓库脚本/文档问题请说明
+      placeholder: automl/fast-dl-training
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 实际行为 vs 期望行为;触发错误请贴出你使用的自然语言 prompt
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 最小可复现路径;lint/脚本问题请贴完整命令与报错输出
+      placeholder: |
+        1. 安装 skill:cp -R ... ~/.agents/skills/
+        2. 触发:...
+        3. 结果:...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据与日志
+      description: validate_skills.py 输出、脚本 stderr、agent 会话摘录等
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 已用最新 main 复现,非本地陈旧副本问题
+          required: true
+        - label: 已确认不是凭证/网络等本地环境问题(此类问题请自行排查)
+          required: false

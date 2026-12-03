@@ -1,0 +1,31 @@
+name: 功能建议
+description: 提议新 skill、行为变更或仓库工具改进
+title: "✨ [<skill 或 repo>]: <一句话概述>"
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决什么问题
+      description: 描述真实使用场景与痛点;新 skill 请给出至少 3 个预期触发语句
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的方案
+      description: 新 skill 请给出建议的 name/description(做什么+何时触发+否定边界);行为变更请说明对现有触发边界的影响
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 考虑过的替代方案
+      description: 包括“不做什么”——为什么现有 skill 不能覆盖
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 已检查与现有 skill 的触发边界,无明显重叠
+          required: true

@@ -45,7 +45,7 @@ skill 按类型分目录,`<类型>/<skill-name>/` 即一个 skill(`name` 与最�
 - ownership 由 `metadata.owner` 承担,不另设 `OWNERS`。变更史默认使用 git;只有需要向使用者说明行为、触发、兼容性或迁移影响时才维护可选 `CHANGELOG.md`,不复制逐提交日志。
 - `CHANGELOG.md` 一旦存在,必须与 `metadata.version` 同步更新,按倒序记录版本和日期;纯 typo、内部重构等无使用者影响的变化可合并简述。
 - `references/gotchas.md` 按“现象 → 原因 → 排查 → 回退/防护”组织,并必须从 `SKILL.md` 链接;不要在 skill 根目录另放 `gotchas.md`。
-- 仓库根下非 skill 条目:`scripts/`(仓库级工具)、`docs/`(规范与评估框架)、`references/`(仓库级调研笔记)、`agents-md-templates/`(供复制到其他项目的 AGENTS.md 模板)、`competition/`(本地比赛存档,**永不入库**)。
+- 仓库根下非 skill 条目:`scripts/`(仓库级工具)、`docs/`(规范与评估框架)、`references/`(仓库级调研笔记)、`agents-md-templates/`(供复制到其他项目的 AGENTS.md 模板)、社区文件(`README_EN.md`、`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`.github/ISSUE_TEMPLATE/`、`PULL_REQUEST_TEMPLATE.md`)、`competition/`(本地比赛存档,**永不入库**)。
 
 ## 3. Frontmatter
 
