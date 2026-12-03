@@ -1,61 +1,54 @@
-# scc-SKILLS
+<div align="center">
+  <img src=".github/assets/banner.svg" alt="scc-SKILLS banner" width="100%"/>
 
-[![CI](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml)
-[![Skill Evals](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](#development--governance)
+  <h3>Battle-tested Agent Skills — every one of them ships with evaluation evidence</h3>
 
-> A discoverable, reusable, and verifiable collection of personal Agent Skills: AutoML, PyTorch training acceleration, study-material processing, code cleanup/refactoring, and periodic domain research.
+  [![CI](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml)
+  [![Skill Evals](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml)
+  [![Skills](https://img.shields.io/badge/skills-10-blueviolet.svg)](#-skills-index)
+  [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+  [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](#-local-commands)
+  [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[中文](README.md) | **English**
+  [中文](README.md) | **English** · [⚡ 30-Second Start](#-30-second-start) · [🧰 Skills Index](#-skills-index) · [📚 Docs](docs/README.md) · [🤝 Contributing](CONTRIBUTING.md)
+</div>
 
-Each skill ships with its evaluation cases, and quality is enforced through deterministic CI, AI-assisted static review, and an A/B testing framework. Skills are installed by **copying or symlinking a directory** — no plugin marketplace or extra services required. The `competition/` directory is a local-only contest archive and is never committed.
+---
 
-Two kinds of readers:
+Other skill repos tell you what their skills *can do*; this one also proves *how well they do it* — **every skill ships with evaluation cases, guarded by three quality gates: deterministic CI, AI-assisted static review, and A/B testing**. Covering AutoML, PyTorch training acceleration, code cleanup/refactoring, study-material processing, and periodic domain research. Copy a directory and go — no plugin marketplace required.
 
-- **Want to use a skill**: jump to [Quick Start](#quick-start) and the [Skills Index](#skills-index).
-- **Want to add or modify a skill**: read [AGENTS.md](AGENTS.md), the [Authoring Conventions](docs/CONVENTIONS.md), and the [Evaluation Framework](docs/evaluation.md) first, then see [Development & Governance](#development--governance). Note: the authoring docs are written in Chinese.
+> Skill bodies are written in Chinese; each `description` declares its trigger scope and negative boundaries in the user's language.
 
-## Contents
-
-- [Quick Start](#quick-start)
-- [Skills Index](#skills-index)
-- [Project-level AGENTS.md Templates](#project-level-agentsmd-templates)
-- [Skill Anatomy](#skill-anatomy)
-- [Development & Governance](#development--governance)
-- [Local Contest Archive](#local-contest-archive)
-- [Community](#community)
-- [Credits & License](#credits--license)
-
-## Quick Start
-
-### 1. Install a skill
-
-Run from the repository root, substituting the skill path you need:
+## ⚡ 30-Second Start
 
 ```bash
-# Project level: only affects agents in the current project
-mkdir -p .agents/skills
-cp -R automl/fast-dl-training .agents/skills/
-
-# User level: affects projects across this machine
-mkdir -p ~/.agents/skills
-cp -R code-cleanup/code-simplification ~/.agents/skills/
+git clone https://github.com/scchy/scc-SKILLS.git
+cp -R scc-SKILLS/automl/fast-dl-training ~/.agents/skills/   # user level: works across all projects on this machine
 ```
 
-Symlinks also work and avoid stale copies, e.g. `ln -s "$PWD/automl/fast-dl-training" ~/.agents/skills/`. After installing, reload or start a new session in your host client so it rediscovers skills.
-
-### 2. Trigger with natural language
+Then say one sentence in your agent session:
 
 ```text
-Use fast-dl-training to diagnose why my PyTorch epochs are so slow — measure a baseline first, don't jump straight to CUDA Graphs.
-Use eda-feature-scan to profile feature distributions in /work/train.csv and generate a preprocessing config.
-Use code-refactor-simplifier to converge the dual-track framework migration in this module; the public API must not change.
+Diagnose why my PyTorch epochs are so slow — measure a baseline first, don't jump straight to CUDA Graphs.
 ```
 
-Skill bodies are written in Chinese, but each `description` declares its trigger scope and negative boundaries. The `evals/` directories are for evaluation only, not runtime dependencies.
+That's it: the skill loads automatically, and the agent goes from "guessing" to "diagnosing step by step against a measurement checklist". For project-level install use `.agents/skills/` instead of `~/.agents/skills/`; symlinks (`ln -s`) also work and avoid stale copies. After installing, reload or start a new session in your host client so it rediscovers skills.
 
-## Skills Index
+## 💡 Why Skills
+
+| Without Skills | With Skills |
+|---|---|
+| Paste context, rules, and preferences every time | One trigger phrase loads a stable workflow |
+| Agent improvises; quality is a lottery | Fixed decision points, graceful degradation, and completion checks |
+| No way to measure effectiveness | `evals/cases.md` + three quality gates — evidence, not vibes |
+
+**Example** — ask `fast-dl-training` to diagnose slow training and instead of generic advice like "try a bigger batch size", you get a full "measure → locate → prescribe → verify" loop (demo in Chinese):
+
+<div align="center">
+  <img src=".github/assets/demo-fast-dl-training.gif" alt="fast-dl-training demo: from baseline measurement to a 3.2x speedup" width="760"/>
+</div>
+
+## 🧰 Skills Index
 
 ### `automl/` — AutoML & Deep Learning Training
 
@@ -68,12 +61,6 @@ Skill bodies are written in Chinese, but each `description` declares its trigger
 
 `eda-feature-scan`, `feature-engineer`, and `review-experiment` are script-based skills supporting both local and ADK sandbox execution; `fast-dl-training` is a methodology skill with no scripts.
 
-### `study/` — Study Material Processing
-
-| Skill | Purpose | Typical triggers |
-|---|---|---|
-| [process-study-materials](study/process-study-materials/) | Papers/articles/repos → Chinese translation, repo cloning, offline explainer pages, and relation maps; optional Lark push | organize study materials, translate papers, explainer pages |
-
 ### `code-cleanup/` — Code Cleanup & Refactoring
 
 | Skill | Purpose | Typical triggers |
@@ -83,13 +70,42 @@ Skill bodies are written in Chinese, but each `description` declares its trigger
 | [code-simplification](code-cleanup/code-simplification/) | Local, behavior-preserving readability simplification and de-over-engineering | simplify this code, reduce nesting, remove AI clutter |
 | [code-refactor-simplifier](code-cleanup/code-refactor-simplifier/) | Cross-module structural/framework refactoring: architectural decoupling, dual-track migration, wrapper redundancy | architecture refactor, framework migration, God class |
 
+### `study/` — Study Material Processing
+
+| Skill | Purpose | Typical triggers |
+|---|---|---|
+| [process-study-materials](study/process-study-materials/) | Papers/articles/repos → Chinese translation, repo cloning, offline explainer pages, and relation maps; optional Lark push | organize study materials, translate papers, explainer pages |
+
 ### `research/` — Periodic Research
 
 | Skill | Purpose | Typical triggers |
 |---|---|---|
 | [domain-research-weekly](research/domain-research-weekly/) | Multi-source retrieval by domain profile, dedup and incremental updates, illustrated weekly reports; optional Lark publishing | domain weekly report, weekly research, track latest progress |
 
-## Project-level AGENTS.md Templates
+More trigger styles: just say "organize my study materials", "clean up dead code", "generate this week's domain research", etc.; each skill's `description` declares its exact trigger and negative boundaries. The `evals/` directories are for evaluation only, not runtime dependencies.
+
+## 🛡 Quality Gates: Every Skill Has Evidence
+
+| Layer | What it does |
+|---|---|
+| [Deterministic CI](.github/workflows/ci.yml) | On push/PR: structural lint, internal-link and script-syntax checks (Python 3.8/3.12); external links checked separately, full-repo recheck weekly |
+| [AI-assisted static review](.github/workflows/eval.yml) | Manual + weekly; scores writing quality on a 5-dimension rubric; average ≥3.5 and each dimension ≥2.0; unchanged skills are incrementally skipped |
+| [A/B testing](docs/evaluation.md) | Same case with/without the skill, comparing accuracy, tokens, and latency; results recorded in `evals/RESULTS.md`; static review never substitutes for A/B |
+| Semantic audit | Trigger probes and overlap analysis provide leads only; merging, splitting, or retiring skills is decided by the owner with human review |
+
+AI review configuration: `GLM_API_KEY` is required; `GLM_BASE_URL` and `GLM_MODEL` can be overridden via environment variables or GitHub Variables. See the [Evaluation Framework](docs/evaluation.md) for endpoints, billing pools, and incremental rules.
+
+## 🏗 Skill Anatomy
+
+Each `<category>/<skill-name>/` directory is one self-contained skill:
+
+- `SKILL.md` holds trigger metadata, the main workflow, and decision points; detailed docs go in `references/`, templates in `assets/`, and troubleshooting notes in `references/gotchas.md` (linked from the body).
+- Workflow skills carry no scripts; script-based skills document both local execution and ADK sandbox invocation, with data I/O on absolute paths under `/work`.
+- `evals/cases.md` is required for merging; `evals/RESULTS.md` keeps static-review or A/B test history.
+- `CHANGELOG.md` is optional and records only user-visible behavior, trigger, compatibility, and migration changes; when present it must stay in sync with `metadata.version`.
+- Full directory, frontmatter, config-externalization, script-output, and side-effect rules live in the [Authoring Conventions](docs/CONVENTIONS.md) (Chinese).
+
+## 📋 Project-level AGENTS.md Templates
 
 `agents-md-templates/` holds standing-rule templates you can copy into other projects (these are not skills):
 
@@ -100,26 +116,16 @@ Skill bodies are written in Chinese, but each `description` declares its trigger
 
 Usage: copy a template to your project root, rename it `AGENTS.md`, and adapt the task routing table and directory conventions to your project.
 
-## Skill Anatomy
+## 🔧 Development & Governance
 
-Each `<category>/<skill-name>/` directory is one self-contained skill:
-
-- `SKILL.md` holds trigger metadata, the main workflow, and decision points; detailed docs go in `references/`, templates in `assets/`, and troubleshooting notes in `references/gotchas.md` (linked from the body).
-- Workflow skills carry no scripts; script-based skills document both local execution and ADK sandbox invocation, with data I/O on absolute paths under `/work`.
-- `evals/cases.md` is required for merging; `evals/RESULTS.md` keeps static-review or A/B test history.
-- `CHANGELOG.md` is optional and records only user-visible behavior, trigger, compatibility, and migration changes; when present it must stay in sync with `metadata.version`.
-- Full directory, frontmatter, config-externalization, script-output, and side-effect rules live in the [Authoring Conventions](docs/CONVENTIONS.md).
-
-## Development & Governance
-
-When adding or modifying a skill:
+Want to add or modify a skill? Read [AGENTS.md](AGENTS.md), the [Authoring Conventions](docs/CONVENTIONS.md), and the [Evaluation Framework](docs/evaluation.md) first (note: the authoring docs are written in Chinese):
 
 1. Read the target `SKILL.md`, `evals/cases.md`, and neighboring skills first; bump the version when behavior or trigger boundaries change.
 2. New skills must declare `name`, `description`, and `metadata.owner` (semantic `metadata.version` recommended); the description states what it does, when it triggers, and the necessary negative boundaries.
 3. Add at least 3 real evaluation cases with a judgeable rubric; update this README index when adding, removing, or re-categorizing skills.
 4. Run deterministic checks first, then the targeted AI-assisted static review for new skills or behavior changes. Checks that were not run must never be reported as passed.
 
-Local commands:
+### 🔨 Local Commands
 
 ```bash
 # Required before every commit; add --strict to fail on warnings too
@@ -133,28 +139,23 @@ python scripts/validate_skills.py --check-links
 python scripts/run_evals.py --only <skill>
 ```
 
-Quality gates:
-
-| Layer | What it does |
-|---|---|
-| [Deterministic CI](.github/workflows/ci.yml) | On push/PR: structural lint, internal-link and script-syntax checks (Python 3.8/3.12); external links checked separately, full-repo recheck weekly |
-| [AI-assisted static review](.github/workflows/eval.yml) | Manual + weekly; scores writing quality on a 5-dimension rubric; average ≥3.5 and each dimension ≥2.0; unchanged skills are incrementally skipped |
-| [A/B testing](docs/evaluation.md) | Same case with/without the skill, comparing accuracy, tokens, and latency; results recorded in `evals/RESULTS.md`; static review never substitutes for A/B |
-| Semantic audit | Trigger probes and overlap analysis provide leads only; merging, splitting, or retiring skills is decided by the owner with human review |
-
-AI review configuration: `GLM_API_KEY` is required; `GLM_BASE_URL` and `GLM_MODEL` can be overridden via environment variables or GitHub Variables. See the [Evaluation Framework](docs/evaluation.md) for endpoints, billing pools, and incremental rules.
-
-## Local Contest Archive
+## 🏆 Local Contest Archive
 
 `competition/` is excluded via `.gitignore` and holds contest prompts, agent configs, experiment records, and reports; structural and link checks skip it, and it **must never be committed**.
 
-## Community
+## 🤝 Community
 
-- Contribution flow and checklists: [CONTRIBUTING.md](CONTRIBUTING.md) (Chinese).
+- Contribution flow and checklists: [CONTRIBUTING.md](CONTRIBUTING.md) (Chinese) — PRs welcome!
 - Please follow the [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) in all discussions and collaboration.
 - Report security issues privately per [SECURITY.md](SECURITY.md); do not disclose them publicly.
 
-## Credits & License
+## ⭐ Star History
+
+If this project helps you, a star is the best support!
+
+[![Star History Chart](https://api.star-history.com/svg?repos=scchy/scc-SKILLS&type=Date)](https://star-history.com/#scchy/scc-SKILLS&Date)
+
+## 📄 Credits & License
 
 - Sources of community-adopted skills are noted in each `SKILL.md`; the code-cleanup research notes live in [references/code_cleanup_skills_research.md](references/code_cleanup_skills_research.md).
 - Engineering practices reference [Google Agent Skills](https://cloud.google.com/blog/topics/developers-practitioners/behind-the-scenes-how-we-build-test-and-scale-google-agent-skills) and the [Agent Skills open specification](https://agentskills.io/specification).

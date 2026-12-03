@@ -1,0 +1,42 @@
+<svg width="1200" height="280" viewBox="0 0 1200 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2027"/>
+      <stop offset="0.5" stop-color="#203a43"/>
+      <stop offset="1" stop-color="#2c5364"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7f7fd5"/>
+      <stop offset="0.5" stop-color="#86a8e7"/>
+      <stop offset="1" stop-color="#91eae4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="280" rx="16" fill="url(#bg)"/>
+  <g stroke="#86a8e7" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+    <path d="M80 70 L170 110 L120 200"/>
+    <path d="M1120 60 L1040 130 L1100 210"/>
+    <path d="M950 240 L1040 130"/>
+  </g>
+  <g fill="#91eae4" fill-opacity="0.8">
+    <circle cx="80" cy="70" r="5"/>
+    <circle cx="170" cy="110" r="4"/>
+    <circle cx="120" cy="200" r="5"/>
+    <circle cx="1120" cy="60" r="5"/>
+    <circle cx="1040" cy="130" r="4"/>
+    <circle cx="1100" cy="210" r="5"/>
+    <circle cx="950" cy="240" r="4"/>
+  </g>
+  <g fill="#7f7fd5" fill-opacity="0.25">
+    <circle cx="280" cy="230" r="42"/>
+    <circle cx="920" cy="50" r="30"/>
+  </g>
+  <text x="600" y="128" font-size="64" font-weight="800" text-anchor="middle"
+        font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        fill="url(#accent)">scc-SKILLS</text>
+  <text x="600" y="180" font-size="26" text-anchor="middle"
+        font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        fill="#e8f0f2">可发现 · 可复用 · 可验证的 Agent Skill 集</text>
+  <text x="600" y="222" font-size="17" text-anchor="middle"
+        font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        fill="#9db8c4">AutoML · PyTorch 训练提速 · 代码清理 · 学习材料 · 周期调研</text>
+</svg>
