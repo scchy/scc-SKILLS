@@ -113,6 +113,7 @@ Each `<category>/<skill-name>/` directory is one self-contained skill:
 |---|---|---|
 | [BASE_AGENTS.md](agents-md-templates/BASE_AGENTS.md) | Project constitution: core engineering principles, anti-Frankenstein laws, directory hygiene, commit conventions, task routing | Root `AGENTS.md` of any coding project |
 | [ANA_AGENTS.md](agents-md-templates/ANA_AGENTS.md) | Data & business analysis rules: ANA Struct five-chapter report skeleton, data gates, execution workflow | Data analysis / experiment attribution projects |
+| [WRITE_AGENTS.md](agents-md-templates/WRITE_AGENTS.md) | High-quality writing rules (Chinese): four-stage writing pipeline, four-layer de-AI-slop review, CJK typography, pre-publish gate | Tech blog / long-form article / retrospective writing projects |
 
 Usage: copy a template to your project root, rename it `AGENTS.md`, and adapt the task routing table and directory conventions to your project.
 

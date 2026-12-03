@@ -7,7 +7,7 @@
 - skill:`automl/`(AutoML 与深度学习训练)、`study/`(学习材料)、`code-cleanup/`(清理/优化)、`research/`(周期调研);每个 `<类型>/<skill-name>/` 含 `SKILL.md`、必需 `evals/`,以及可选 `CHANGELOG.md`、`references/`、`scripts/`、`assets/`。
 - 仓库工具:`scripts/validate_skills.py`(lint/链接)、`scripts/run_evals.py`(AI 辅助静态审查),不是 skill。
 - 文档:`docs/CONVENTIONS.md`、`docs/evaluation.md`;根 `references/` 是调研笔记,不是 skill。
-- `agents-md-templates/`:供复制到其他项目的 AGENTS.md 模板(`BASE_AGENTS.md` 通用工程纪律、`ANA_AGENTS.md` 数据分析规范),不是 skill。
+- `agents-md-templates/`:供复制到其他项目的 AGENTS.md 模板(`BASE_AGENTS.md` 通用工程纪律、`ANA_AGENTS.md` 数据分析规范、`WRITE_AGENTS.md` 写作与审稿规范),不是 skill。
 - 社区文件:`README_EN.md`(英文索引,与 README 同步维护)、`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`;`.github/ISSUE_TEMPLATE/` 与 `PULL_REQUEST_TEMPLATE.md` 为贡献模板。
 - CI:`.github/workflows/ci.yml` 负责确定性检查,`eval.yml` 负责 AI 辅助静态审查。
 - `competition/`:gitignore 本地比赛存档,**永不入库**,结构与链接检查均跳过。

@@ -111,6 +111,7 @@ AI 审查配置:`GLM_API_KEY` 必填;`GLM_BASE_URL`、`GLM_MODEL` 可通过环�
 |---|---|---|
 | [BASE_AGENTS.md](agents-md-templates/BASE_AGENTS.md) | 项目宪法:工程核心准则、反缝合怪纪律、目录卫生、Commit 规范、任务路由表 | 任意编码项目的根 `AGENTS.md` |
 | [ANA_AGENTS.md](agents-md-templates/ANA_AGENTS.md) | 数据与业务分析规范:ANA Struct 五章报告结构、数据门禁、执行工作流 | 数据分析/实验归因项目 |
+| [WRITE_AGENTS.md](agents-md-templates/WRITE_AGENTS.md) | 高质量写作规范:四阶段写作流水线、去 AI 味四层审稿、中文排版与发布前门禁 | 技术博客/公众号长文/深度复盘写作项目 |
 
 用法:复制目标文件到项目根目录并重命名为 `AGENTS.md`,按项目实际情况删改任务路由表与目录约定。
 
