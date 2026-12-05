@@ -9,6 +9,7 @@
   [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
   [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](#-local-commands)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+  [![Stars](https://img.shields.io/github/stars/scchy/scc-SKILLS.svg)](https://github.com/scchy/scc-SKILLS/stargazers)
 
   [中文](README.md) | **English** · [⚡ 30-Second Start](#-30-second-start) · [🧰 Skills Index](#-skills-index) · [📚 Docs](docs/README.md) · [🤝 Contributing](CONTRIBUTING.md)
 </div>
@@ -21,6 +22,14 @@ Other skill repos tell you what their skills *can do*; this one also proves *how
 
 ## ⚡ 30-Second Start
 
+**Option 1: one-line install** (no clone needed; run with no arguments for an interactive picker — see `--help`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/scchy/scc-SKILLS/main/scripts/install_skills.sh | bash -s -- fast-dl-training
+```
+
+**Option 2: manual copy**:
+
 ```bash
 git clone https://github.com/scchy/scc-SKILLS.git
 cp -R scc-SKILLS/automl/fast-dl-training ~/.agents/skills/   # user level: works across all projects on this machine
@@ -32,7 +41,7 @@ Then say one sentence in your agent session:
 Diagnose why my PyTorch epochs are so slow — measure a baseline first, don't jump straight to CUDA Graphs.
 ```
 
-That's it: the skill loads automatically, and the agent goes from "guessing" to "diagnosing step by step against a measurement checklist". For project-level install use `.agents/skills/` instead of `~/.agents/skills/`; symlinks (`ln -s`) also work and avoid stale copies. After installing, reload or start a new session in your host client so it rediscovers skills.
+That's it: the skill loads automatically, and the agent goes from "guessing" to "diagnosing step by step against a measurement checklist". Use the installer's `--project` flag for a project-level install (or `.agents/skills/` manually); `--all` installs everything, `--remove` uninstalls, `--force` overwrites; symlinks (`ln -s`) also work and avoid stale copies. After installing, reload or start a new session in your host client so it rediscovers skills.
 
 ## 💡 Why Skills
 

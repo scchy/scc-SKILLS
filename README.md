@@ -9,6 +9,7 @@
   [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
   [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](#-本地命令)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+  [![Stars](https://img.shields.io/github/stars/scchy/scc-SKILLS.svg)](https://github.com/scchy/scc-SKILLS/stargazers)
 
   **中文** | [English](README_EN.md) · [⚡ 30 秒上手](#-30-秒上手) · [🧰 Skills 一览](#-skills-一览) · [📚 文档](docs/README.md) · [🤝 贡献](CONTRIBUTING.md)
 </div>
@@ -18,6 +19,14 @@
 别的 skill 仓库告诉你"能做什么";这个仓库还证明"做得好不好"——**每个 skill 都带评估用例,由确定性 CI、AI 静态审查和 A/B 实测三层质量门把守**。覆盖 AutoML、PyTorch 训练提速、代码清理/重构、学习材料处理与周期调研。复制即用,不依赖插件市场。
 
 ## ⚡ 30 秒上手
+
+**方式一:一行命令安装**(免克隆;不带参数运行进入交互选择,`--help` 查看全部用法):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/scchy/scc-SKILLS/main/scripts/install_skills.sh | bash -s -- fast-dl-training
+```
+
+**方式二:手动复制**:
 
 ```bash
 git clone https://github.com/scchy/scc-SKILLS.git
@@ -30,7 +39,7 @@ cp -R scc-SKILLS/automl/fast-dl-training ~/.agents/skills/   # 用户级,对本�
 诊断我的 PyTorch 训练为什么 epoch 这么慢,先测基线,不要直接开 CUDA Graphs。
 ```
 
-就这么简单:skill 自动加载,Agent 从"凭感觉猜"变成"按测量清单逐步诊断"。项目级安装(只对当前项目生效)用 `.agents/skills/` 替代 `~/.agents/skills/`;也可以用软链 `ln -s` 避免副本陈旧。安装后按宿主客户端要求 reload 或新建会话。
+就这么简单:skill 自动加载,Agent 从"凭感觉猜"变成"按测量清单逐步诊断"。项目级安装用安装器 `--project`(或手动改用 `.agents/skills/`);`--all` 一键装全部、`--remove` 卸载、`--force` 覆盖;也可以用软链 `ln -s` 避免副本陈旧。安装后按宿主客户端要求 reload 或新建会话。
 
 ## 💡 为什么是 Skill
 
