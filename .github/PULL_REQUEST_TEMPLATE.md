@@ -16,7 +16,7 @@
 <!-- 只有实际执行且断言通过才能勾选;跑不了的项请写明原因 -->
 
 - [ ] `python scripts/validate_skills.py` 通过(0 ERROR)
-- [ ] `python -m compileall -q automl/ study/ code-cleanup/ research/ scripts/` 通过
+- [ ] `python -m compileall -q automl/ study/ code-cleanup/ research/ prompt/ scripts/` 通过
 - [ ] 涉及外链:已跑 `python scripts/validate_skills.py --check-links`
 - [ ] 新 skill / 行为变更:已跑 `python scripts/run_evals.py --only <skill>` 或已说明未运行原因
 - [ ] `evals/cases.md` 已覆盖核心路径与关键边界(适用时)

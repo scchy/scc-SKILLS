@@ -4,7 +4,7 @@
 
 ## 仓库地图
 
-- skill:`automl/`(AutoML 与深度学习训练)、`study/`(学习材料)、`code-cleanup/`(清理/优化)、`research/`(周期调研);每个 `<类型>/<skill-name>/` 含 `SKILL.md`、必需 `evals/`,以及可选 `CHANGELOG.md`、`references/`、`scripts/`、`assets/`。
+- skill:`automl/`(AutoML 与深度学习训练)、`study/`(学习材料)、`code-cleanup/`(清理/优化)、`research/`(周期调研)、`prompt/`(Prompt 优化);每个 `<类型>/<skill-name>/` 含 `SKILL.md`、必需 `evals/`,以及可选 `CHANGELOG.md`、`references/`、`scripts/`、`assets/`。
 - 仓库工具:`scripts/validate_skills.py`(lint/链接)、`scripts/run_evals.py`(AI 辅助静态审查)、`scripts/install_skills.sh`(用户一键安装器),不是 skill。
 - 文档:`docs/CONVENTIONS.md`、`docs/evaluation.md`;根 `references/` 是调研笔记,不是 skill。
 - `agents-md-templates/`:供复制到其他项目的 AGENTS.md 模板(`BASE_AGENTS.md` 通用工程纪律、`ANA_AGENTS.md` 数据分析规范、`WRITE_AGENTS.md` 写作与审稿规范),不是 skill。
@@ -49,7 +49,7 @@
 # 每次提交前必跑;涉及外链时追加 --check-links
 python scripts/validate_skills.py
 python scripts/validate_skills.py --check-links
-python -m compileall -q automl/ study/ code-cleanup/ research/ scripts/
+python -m compileall -q automl/ study/ code-cleanup/ research/ prompt/ scripts/
 
 # 新 skill / 行为变更另跑;需要 GLM_API_KEY,端点和模型由环境变量配置
 python scripts/run_evals.py --only <skill>

@@ -24,7 +24,7 @@
    ```bash
    python scripts/validate_skills.py            # 结构 lint + 内链检查
    python scripts/validate_skills.py --check-links   # 改动外链时追加
-   python -m compileall -q automl/ study/ code-cleanup/ research/ scripts/
+   python -m compileall -q automl/ study/ code-cleanup/ research/ prompt/ scripts/
    python scripts/run_evals.py --only <skill>   # 新 skill / 行为变更(需要 GLM_API_KEY)
    ```
 

@@ -5,7 +5,7 @@
 
   [![CI](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml)
   [![Skill Evals](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml)
-  [![Skills](https://img.shields.io/badge/skills-10-blueviolet.svg)](#-skills-一览)
+  [![Skills](https://img.shields.io/badge/skills-11-blueviolet.svg)](#-skills-一览)
   [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
   [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](#-本地命令)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -16,7 +16,7 @@
 
 ---
 
-别的 skill 仓库告诉你"能做什么";这个仓库还证明"做得好不好"——**每个 skill 都带评估用例,由确定性 CI、AI 静态审查和 A/B 实测三层质量门把守**。覆盖 AutoML、PyTorch 训练提速、代码清理/重构、学习材料处理与周期调研。复制即用,不依赖插件市场。
+别的 skill 仓库告诉你"能做什么";这个仓库还证明"做得好不好"——**每个 skill 都带评估用例,由确定性 CI、AI 静态审查和 A/B 实测三层质量门把守**。覆盖 AutoML、PyTorch 训练提速、代码清理/重构、学习材料处理、周期调研与术语杠杆 Prompt 优化。复制即用,不依赖插件市场。
 
 ## ⚡ 30 秒上手
 
@@ -89,7 +89,15 @@ cp -R scc-SKILLS/automl/fast-dl-training ~/.agents/skills/   # 用户级,对本�
 |---|---|---|
 | [domain-research-weekly](research/domain-research-weekly/) | 按领域档案多源检索、去重增量、生成图文周报,可选飞书发布与通知 | 领域周报、每周调研、追踪最新进展、管理调研源 |
 
-更多触发方式:直接说"整理学习材料""清理死代码""生成本周领域调研"等;具体触发与否定边界见各 skill 的 `description`。`evals/` 只用于评估,不是运行时依赖。
+### `prompt/` — Prompt 优化
+
+| Skill | 用途 | 典型触发 |
+|---|---|---|
+| [term-prompt-optimizer](prompt/term-prompt-optimizer/) | 诊断模糊需求,教 3–5 个高杠杆领域术语,并重写成可直接复制的升级版 prompt | 优化这个 prompt、用专业术语改写、learn new words、结果差不多但不是我想要的 |
+
+其中 `term-prompt-optimizer` 是无脚本的方法论 skill。
+
+更多触发方式:直接说"整理学习材料""清理死代码""生成本周领域调研""用专业术语升级这个 prompt"等;具体触发与否定边界见各 skill 的 `description`。`evals/` 只用于评估,不是运行时依赖。
 
 ## 🛡 质量保障:每个 Skill 都有证据
 
@@ -138,7 +146,7 @@ AI 审查配置:`GLM_API_KEY` 必填;`GLM_BASE_URL`、`GLM_MODEL` 可通过环�
 ```bash
 # 每次提交前必跑;需要把 WARN 也视为失败时追加 --strict
 python scripts/validate_skills.py
-python -m compileall -q automl/ study/ code-cleanup/ research/ scripts/
+python -m compileall -q automl/ study/ code-cleanup/ research/ prompt/ scripts/
 
 # 改动外链时追加
 python scripts/validate_skills.py --check-links

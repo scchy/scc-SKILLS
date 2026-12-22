@@ -28,7 +28,7 @@
 
 ## 2. 目录布局
 
-skill 按类型分目录,`<类型>/<skill-name>/` 即一个 skill(`name` 与最内层目录名一致);类型目录现有 `automl/`(AutoML 与深度学习训练)、`study/`(学习材料处理类)、`code-cleanup/`(代码清理/优化类)、`research/`(周期调研类),新增类型需同步 README 分类表。skill 内部只允许以下条目(agentskills.io 惯例 + 本仓库扩展 `evals/` 与可选 `CHANGELOG.md`):
+skill 按类型分目录,`<类型>/<skill-name>/` 即一个 skill(`name` 与最内层目录名一致);类型目录现有 `automl/`(AutoML 与深度学习训练)、`study/`(学习材料处理类)、`code-cleanup/`(代码清理/优化类)、`research/`(周期调研类)、`prompt/`(Prompt 优化类),新增类型需同步 README 分类表。skill 内部只允许以下条目(agentskills.io 惯例 + 本仓库扩展 `evals/` 与可选 `CHANGELOG.md`):
 
 ```
 <类型>/<skill-name>/
@@ -120,7 +120,7 @@ skill 按类型分目录,`<类型>/<skill-name>/` 即一个 skill(`name` 与最�
 ## 10. 合入流程
 
 1. 改动前读完目标 `SKILL.md`、`evals/cases.md` 和更深层 `AGENTS.md`;新增 skill 同步 README 索引。
-2. 本地运行 `python scripts/validate_skills.py`(涉及外链加 `--check-links`)和 `python -m compileall -q automl/ study/ code-cleanup/ research/ scripts/`;新 skill/行为变更另跑 `python scripts/run_evals.py --only <skill>`。
+2. 本地运行 `python scripts/validate_skills.py`(涉及外链加 `--check-links`)和 `python -m compileall -q automl/ study/ code-cleanup/ research/ prompt/ scripts/`;新 skill/行为变更另跑 `python scripts/run_evals.py --only <skill>`。
 3. 按变更范围更新 `evals/cases.md`,需要时完成 A/B 实测并回填 `RESULTS.md`;无法运行时明确记录未运行原因。
 4. 提交后由 CI 执行 lint、脚本语法和链接检查;owner 跟进每周质量复检与退化。
 5. 不主动 push;比赛相关内容只放本地 `competition/`,不得提交入库。

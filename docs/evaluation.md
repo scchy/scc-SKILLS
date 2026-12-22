@@ -67,6 +67,7 @@
 | code-cleanup/remove-deadcode | Q2 | LSP 引用验证显著降低误删率(准确率↑);五阶段+并行子代理 token 开销高(效率↓) | 无 LSP 环境降级后的误删风险 | 待实测 |
 | code-cleanup/cleanup-sprint | Q2 | 清单覆盖面广防漏项、基线保护防破坏(准确率↑);全类别过一遍耗 token(效率↓) | 与 remove-deadcode 的分工混淆 | 待实测 |
 | code-cleanup/code-simplification | Q1 偏 Q2 | 去过度设计显著降理解成本、防行为变更(准确率↑);五原则约束+增量验证 token 略增(效率≈) | "行为不变"的判定在缺测试仓库依赖人工 | 待实测 |
+| prompt/term-prompt-optimizer | Q1 偏 Q2 | 先诊断模糊维度再给少数控制杆术语+可复制升级版,减少“差不多但不是我想要的”(准确率↑);讲解与自检会增加少量 token(效率略降) | 过触发到已具体任务,或术语变成百科罗列 | 待按 evals/cases.md 实测 |
 
 > 预判不代替实测:全部标注"待验证",实测后回填本表并在各自 `evals/RESULTS.md` 留痕。
 
