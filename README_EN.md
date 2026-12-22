@@ -5,7 +5,7 @@
 
   [![CI](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml)
   [![Skill Evals](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml)
-  [![Skills](https://img.shields.io/badge/skills-10-blueviolet.svg)](#-skills-index)
+  [![Skills](https://img.shields.io/badge/skills-11-blueviolet.svg)](#-skills-index)
   [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
   [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](#-local-commands)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -16,7 +16,7 @@
 
 ---
 
-Other skill repos tell you what their skills *can do*; this one also proves *how well they do it* — **every skill ships with evaluation cases, guarded by three quality gates: deterministic CI, AI-assisted static review, and A/B testing**. Covering AutoML, PyTorch training acceleration, code cleanup/refactoring, study-material processing, and periodic domain research. Copy a directory and go — no plugin marketplace required.
+Other skill repos tell you what their skills *can do*; this one also proves *how well they do it* — **every skill ships with evaluation cases, guarded by three quality gates: deterministic CI, AI-assisted static review, and A/B testing**. Covering AutoML, PyTorch training acceleration, code cleanup/refactoring, study-material processing, periodic domain research, and terminology-lever prompt optimization. Copy a directory and go — no plugin marketplace required.
 
 > Skill bodies are written in Chinese; each `description` declares its trigger scope and negative boundaries in the user's language.
 
@@ -91,7 +91,15 @@ That's it: the skill loads automatically, and the agent goes from "guessing" to 
 |---|---|---|
 | [domain-research-weekly](research/domain-research-weekly/) | Multi-source retrieval by domain profile, dedup and incremental updates, illustrated weekly reports; optional Lark publishing | domain weekly report, weekly research, track latest progress |
 
-More trigger styles: just say "organize my study materials", "clean up dead code", "generate this week's domain research", etc.; each skill's `description` declares its exact trigger and negative boundaries. The `evals/` directories are for evaluation only, not runtime dependencies.
+### `prompt/` — Prompt Optimization
+
+| Skill | Purpose | Typical triggers |
+|---|---|---|
+| [term-prompt-optimizer](prompt/term-prompt-optimizer/) | Diagnose a vague request, teach 3–5 high-leverage domain terms, and rewrite it into a copy-ready upgraded prompt | optimize this prompt, rewrite with domain terms, learn new words, close but not what I wanted |
+
+`term-prompt-optimizer` is a methodology skill with no scripts.
+
+More trigger styles: just say "organize my study materials", "clean up dead code", "generate this week's domain research", "upgrade this prompt with domain terms", etc.; each skill's `description` declares its exact trigger and negative boundaries. The `evals/` directories are for evaluation only, not runtime dependencies.
 
 ## 🛡 Quality Gates: Every Skill Has Evidence
 
@@ -140,7 +148,7 @@ Want to add or modify a skill? Read [AGENTS.md](AGENTS.md), the [Authoring Conve
 ```bash
 # Required before every commit; add --strict to fail on warnings too
 python scripts/validate_skills.py
-python -m compileall -q automl/ study/ code-cleanup/ research/ scripts/
+python -m compileall -q automl/ study/ code-cleanup/ research/ prompt/ scripts/
 
 # Add when external links changed
 python scripts/validate_skills.py --check-links

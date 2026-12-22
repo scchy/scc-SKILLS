@@ -31,7 +31,7 @@ jobs:
         run: python scripts/validate_skills.py
 
       - name: Compile all skill scripts
-        run: python -m compileall -q automl/ study/ code-cleanup/ research/ scripts/
+        run: python -m compileall -q automl/ study/ code-cleanup/ research/ prompt/ scripts/
 
   link-check:
     runs-on: ubuntu-latest
