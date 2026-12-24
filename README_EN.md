@@ -5,7 +5,7 @@
 
   [![CI](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml)
   [![Skill Evals](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml)
-  [![Skills](https://img.shields.io/badge/skills-11-blueviolet.svg)](#-skills-index)
+  [![Skills](https://img.shields.io/badge/skills-12-blueviolet.svg)](#-skills-index)
   [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
   [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](#-local-commands)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -16,7 +16,7 @@
 
 ---
 
-Other skill repos tell you what their skills *can do*; this one also proves *how well they do it* — **every skill ships with evaluation cases, guarded by three quality gates: deterministic CI, AI-assisted static review, and A/B testing**. Covering AutoML, PyTorch training acceleration, code cleanup/refactoring, study-material processing, periodic domain research, and terminology-lever prompt optimization. Copy a directory and go — no plugin marketplace required.
+Other skill repos tell you what their skills *can do*; this one also proves *how well they do it* — **every skill ships with evaluation cases, guarded by three quality gates: deterministic CI, AI-assisted static review, and A/B testing**. Covering AutoML, PyTorch training acceleration, code cleanup/refactoring, study-material processing and daily learning, periodic domain research, and terminology-lever prompt optimization. Copy a directory and go — no plugin marketplace required.
 
 > Skill bodies are written in Chinese; each `description` declares its trigger scope and negative boundaries in the user's language.
 
@@ -79,11 +79,14 @@ That's it: the skill loads automatically, and the agent goes from "guessing" to 
 | [code-simplification](code-cleanup/code-simplification/) | Local, behavior-preserving readability simplification and de-over-engineering | simplify this code, reduce nesting, remove AI clutter |
 | [code-refactor-simplifier](code-cleanup/code-refactor-simplifier/) | Cross-module structural/framework refactoring: architectural decoupling, dual-track migration, wrapper redundancy | architecture refactor, framework migration, God class |
 
-### `study/` — Study Material Processing
+### `study/` — Study Materials & Daily Learning
 
 | Skill | Purpose | Typical triggers |
 |---|---|---|
 | [process-study-materials](study/process-study-materials/) | Papers/articles/repos → Chinese translation, repo cloning, offline explainer pages, and relation maps; optional Lark push | organize study materials, translate papers, explainer pages |
+| [zpd-daily-article](study/zpd-daily-article/) | Write a daily learning article in the zone of proximal development, adjust difficulty from prior records, and ask three check questions | today's learning article, daily article that expands cognition, ZPD daily article |
+
+`zpd-daily-article` is a methodology skill with no scripts.
 
 ### `research/` — Periodic Research
 
@@ -99,7 +102,7 @@ That's it: the skill loads automatically, and the agent goes from "guessing" to 
 
 `term-prompt-optimizer` is a methodology skill with no scripts.
 
-More trigger styles: just say "organize my study materials", "clean up dead code", "generate this week's domain research", "upgrade this prompt with domain terms", etc.; each skill's `description` declares its exact trigger and negative boundaries. The `evals/` directories are for evaluation only, not runtime dependencies.
+More trigger styles: just say "organize my study materials", "write today's learning article", "clean up dead code", "generate this week's domain research", "upgrade this prompt with domain terms", etc.; each skill's `description` declares its exact trigger and negative boundaries. The `evals/` directories are for evaluation only, not runtime dependencies.
 
 ## 🛡 Quality Gates: Every Skill Has Evidence
 

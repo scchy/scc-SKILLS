@@ -5,7 +5,7 @@
 
   [![CI](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/ci.yml)
   [![Skill Evals](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml/badge.svg)](https://github.com/scchy/scc-SKILLS/actions/workflows/eval.yml)
-  [![Skills](https://img.shields.io/badge/skills-11-blueviolet.svg)](#-skills-一览)
+  [![Skills](https://img.shields.io/badge/skills-12-blueviolet.svg)](#-skills-一览)
   [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
   [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](#-本地命令)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -16,7 +16,7 @@
 
 ---
 
-别的 skill 仓库告诉你"能做什么";这个仓库还证明"做得好不好"——**每个 skill 都带评估用例,由确定性 CI、AI 静态审查和 A/B 实测三层质量门把守**。覆盖 AutoML、PyTorch 训练提速、代码清理/重构、学习材料处理、周期调研与术语杠杆 Prompt 优化。复制即用,不依赖插件市场。
+别的 skill 仓库告诉你"能做什么";这个仓库还证明"做得好不好"——**每个 skill 都带评估用例,由确定性 CI、AI 静态审查和 A/B 实测三层质量门把守**。覆盖 AutoML、PyTorch 训练提速、代码清理/重构、学习材料处理与每日拓展、周期调研与术语杠杆 Prompt 优化。复制即用,不依赖插件市场。
 
 ## ⚡ 30 秒上手
 
@@ -77,11 +77,14 @@ cp -R scc-SKILLS/automl/fast-dl-training ~/.agents/skills/   # 用户级,对本�
 | [code-simplification](code-cleanup/code-simplification/) | 局部、行为不变的可读性简化和去过度设计 | 简化这段代码、降低嵌套、去 AI 冗余 |
 | [code-refactor-simplifier](code-cleanup/code-refactor-simplifier/) | 跨模块结构/框架重构,处理架构解耦、双轨迁移和 wrapper 冗余 | 架构重构、框架迁移、God class、双轨收敛 |
 
-### `study/` — 学习材料处理
+### `study/` — 学习材料与每日拓展
 
 | Skill | 用途 | 典型触发 |
 |---|---|---|
 | [process-study-materials](study/process-study-materials/) | 论文/文章/repo → 中文翻译、仓库克隆、离线讲解网页和关系映射;可选飞书推送 | 整理学习资料、翻译论文、生成讲解网页、组会材料 |
+| [zpd-daily-article](study/zpd-daily-article/) | 按最近发展区写一篇拓展认知的每日学习文章,按学习记录调难度并出三道检验题 | 今天的学习文章、每日拓展认知的文章、按最近发展区给我写一篇、ZPD daily article |
+
+其中 `zpd-daily-article` 是无脚本的方法论 skill。
 
 ### `research/` — 周期调研
 
@@ -97,7 +100,7 @@ cp -R scc-SKILLS/automl/fast-dl-training ~/.agents/skills/   # 用户级,对本�
 
 其中 `term-prompt-optimizer` 是无脚本的方法论 skill。
 
-更多触发方式:直接说"整理学习材料""清理死代码""生成本周领域调研""用专业术语升级这个 prompt"等;具体触发与否定边界见各 skill 的 `description`。`evals/` 只用于评估,不是运行时依赖。
+更多触发方式:直接说"整理学习材料""写今天的学习文章""清理死代码""生成本周领域调研""用专业术语升级这个 prompt"等;具体触发与否定边界见各 skill 的 `description`。`evals/` 只用于评估,不是运行时依赖。
 
 ## 🛡 质量保障:每个 Skill 都有证据
 

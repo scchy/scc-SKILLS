@@ -60,6 +60,7 @@
 | skill | 预判象限 | 依据 | 风险点 | 状态 |
 |---|---|---|---|---|
 | study/process-study-materials | Q1 偏 Q2 | 流程化显著减少漏译/撞号/外链遗漏,产物完整可验证(准确率↑);分块子代理翻译+网页构建 token 开销不小,靠渐进披露与术语表控制(效率持平或略降) | 长文翻译 token 成本;HTML 构建一次成型率 | 待按 evals/cases.md 实测 |
+| study/zpd-daily-article | Q1 偏 Q2 | 按最近发展区选题、避免重复、按检验结果调难度,并要求可核实来源与三道非开放检验题(准确率↑);读记录、核实链接和写文章会增加 token(效率略降) | 无记录时编造学习历史,或与 process-study-materials 的材料整理请求混淆 | 待按 evals/cases.md 实测 |
 | research/domain-research-weekly | Q2 | 去重纪律+固定检索词显著提升召回与信噪比、杜绝旧闻充数(准确率↑);多源巡检天然耗 token(效率↓),靠档案收敛源列表与"只打增量"缓解 | 检索轮次过多时 token 超支 | 待按 evals/cases.md 实测 |
 | automl/eda-feature-scan | Q1 | 脚本化两阶段扫描防漏扫/混扫(test.csv 混入等),产物即配置可直接复用(准确率↑);token 开销与手写 EDA 相当(效率≈) | 大数据 scan 的运行时长 | 待实测 |
 | automl/feature-engineer | Q1 | 泄漏安全(只在 train 上 fit)防手搓泄漏,基线特征开箱即用(准确率↑);省手写代码(效率↑) | 任务特定特征仍需手写,期望管理 | 待实测 |
