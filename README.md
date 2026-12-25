@@ -82,9 +82,9 @@ cp -R scc-SKILLS/automl/fast-dl-training ~/.agents/skills/   # 用户级,对本�
 | Skill | 用途 | 典型触发 |
 |---|---|---|
 | [process-study-materials](study/process-study-materials/) | 论文/文章/repo → 中文翻译、仓库克隆、离线讲解网页和关系映射;可选飞书推送 | 整理学习资料、翻译论文、生成讲解网页、组会材料 |
-| [zpd-daily-article](study/zpd-daily-article/) | 按最近发展区写一篇拓展认知的每日学习文章,按学习记录调难度并出三道检验题 | 今天的学习文章、每日拓展认知的文章、按最近发展区给我写一篇、ZPD daily article |
+| [zpd-daily-article](study/zpd-daily-article/) | 按最近发展区写一篇拓展认知的每日学习文章,按学习记录调难度,附可核实来源并出三道检验题 | 今天的学习文章、每日拓展认知的文章、按最近发展区给我写一篇、ZPD daily article |
 
-其中 `zpd-daily-article` 是无脚本的方法论 skill。
+其中 `zpd-daily-article` 以方法论为主(优先用宿主原生检索/网页工具),另附纯标准库兜底脚本 `scripts/websearch.py`(仅用于无原生联网工具或 ADK 沙箱环境,支持网页/`--site` 域内检索、Crossref/arXiv 文献检索与抓正文;有 `ddgs` 自动增强)。
 
 ### `research/` — 周期调研
 

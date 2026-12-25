@@ -84,9 +84,9 @@ That's it: the skill loads automatically, and the agent goes from "guessing" to 
 | Skill | Purpose | Typical triggers |
 |---|---|---|
 | [process-study-materials](study/process-study-materials/) | Papers/articles/repos → Chinese translation, repo cloning, offline explainer pages, and relation maps; optional Lark push | organize study materials, translate papers, explainer pages |
-| [zpd-daily-article](study/zpd-daily-article/) | Write a daily learning article in the zone of proximal development, adjust difficulty from prior records, and ask three check questions | today's learning article, daily article that expands cognition, ZPD daily article |
+| [zpd-daily-article](study/zpd-daily-article/) | Write a daily learning article in the zone of proximal development, adjust difficulty from prior records, cite verified sources, and ask three check questions | today's learning article, daily article that expands cognition, ZPD daily article |
 
-`zpd-daily-article` is a methodology skill with no scripts.
+`zpd-daily-article` is primarily a methodology skill (host-native search/fetch tools come first), with a stdlib-only fallback script `scripts/websearch.py` for environments without native web tools or for ADK sandboxes (web / `--site` domain-restricted search, Crossref/arXiv paper search, page extraction; optionally enhanced by `ddgs`).
 
 ### `research/` — Periodic Research
 
